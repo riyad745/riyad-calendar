@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>রমজান ক্যালেন্ডার ২০২৬ - সেহরি ও ইফতার সময়সূচী</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #0a1f2e 0%, #1a3344 100%);
+        font-family: "Segoe UI", "Arial", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 5px;
+      }
+      .container {
+        width: 100%;
+        max-width: 1600px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+        border-radius: 40px;
+        padding: 12px;
+        box-shadow:
+          0 25px 50px rgba(0, 0, 0, 0.8),
+          0 0 0 2px rgba(255, 215, 0, 0.3) inset;
+        border: 2px solid rgba(255, 215, 0, 0.4);
+        height: 98vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .header {
+        text-align: center;
+        margin-bottom: 8px;
+      }
+      .header h1 {
+        color: #ffd700;
+        font-size: 2.2rem;
+        font-weight: 900;
+        text-shadow: 2px 2px 0 #8b6911;
+        letter-spacing: 2px;
+      }
+      .header h2 {
+        color: #fff;
+        font-size: 1.1rem;
+        background: rgba(0, 0, 0, 0.5);
+        display: inline-block;
+        padding: 4px 20px;
+        border-radius: 30px;
+        border: 1px solid #ffd700;
+      }
+
+      .main-content {
+        display: flex;
+        gap: 10px;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .column {
+        flex: 1;
+        border-radius: 25px;
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+      }
+      .col-1 {
+        background: linear-gradient(145deg, #b8865b, #8b5a2b);
+      }
+      .col-2 {
+        background: linear-gradient(145deg, #2e7d5e, #1d553f);
+      }
+      .col-3 {
+        background: linear-gradient(145deg, #6b4f7c, #3f2e55);
+      }
+
+      .col-header {
+        text-align: center;
+        margin-bottom: 8px;
+        padding: 5px 0;
+        background: rgba(0, 0, 0, 0.4);
+        border-radius: 20px;
+        border: 1px solid #ffd700;
+      }
+      .col-header h3 {
+        font-size: 1.5rem;
+        color: #fff;
+        font-weight: 800;
+      }
+      .col-header p {
+        color: #ffd700;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .days-container {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        justify-content: space-between;
+      }
+      .day-card {
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(2px);
+        border-radius: 30px;
+        padding: 4px 6px;
+        display: grid;
+        grid-template-columns: 32px 1fr 55px 55px;
+        align-items: center;
+        gap: 3px;
+        border: 1px solid rgba(255, 215, 0, 0.5);
+        height: 38px;
+      }
+      .day-number {
+        background: #ffd700;
+        color: #1a2a3a;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 0.9rem;
+        border: 1px solid #fff;
+        flex-shrink: 0;
+      }
+      .date-info {
+        color: #fff;
+        line-height: 1.1;
+      }
+      .gregorian-date {
+        font-size: 0.6rem;
+        opacity: 0.9;
+      }
+      .hijri-date {
+        font-weight: 700;
+        font-size: 0.7rem;
+        color: #ffd700;
+      }
+      .sehri-time {
+        font-size: 0.7rem;
+        color: #fff;
+        background: rgba(0, 0, 50, 0.5);
+        padding: 2px 4px;
+        border-radius: 15px;
+        border: 1px solid #87ceeb;
+        text-align: center;
+        white-space: nowrap;
+      }
+      .iftar-time {
+        font-size: 0.7rem;
+        color: #fff;
+        background: rgba(50, 0, 0, 0.5);
+        padding: 2px 4px;
+        border-radius: 15px;
+        border: 1px solid #ffa07a;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .footer {
+        margin-top: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 5px 15px;
+        border-radius: 30px;
+        border: 1px solid #ffd700;
+        color: #fff;
+        font-size: 0.9rem;
+      }
+      .footer-icons {
+        display: flex;
+        gap: 10px;
+        font-size: 1rem;
+      }
+      .footer-text {
+        color: #ffd700;
+        font-weight: 600;
+      }
+
+      .container,
+      .main-content,
+      .days-container {
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🌙 রমজান ১৪৪৭ হিজরি 🌙</h1>
+        <h2>১৯ ফেব্রুয়ারি - ২০ মার্চ ২০২৬ • সেহরি ও ইফতার</h2>
+      </div>
+
+      <div class="main-content">
+        <div class="column col-1">
+          <div class="col-header">
+            <h3>রহমত</h3>
+            <p>১ম ১০ দিন • আল্লাহর রহমত</p>
+          </div>
+          <div class="days-container" id="rahmatHanafi"></div>
+        </div>
+        <div class="column col-2">
+          <div class="col-header">
+            <h3>মাগফিরাত</h3>
+            <p>২য় ১০ দিন • ক্ষমা প্রার্থনা</p>
+          </div>
+          <div class="days-container" id="magfiratHanafi"></div>
+        </div>
+        <div class="column col-3">
+          <div class="col-header">
+            <h3>নাজাত</h3>
+            <p>৩য় ১০ দিন • জাহান্নাম থেকে মুক্তি</p>
+          </div>
+          <div class="days-container" id="najatHanafi"></div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="footer-icons">🕋📿🌙✨</div>
+        <div class="footer-text">সেহরি ও ইফতার</div>
+        <div>৩০ দিন • ১০+১০+১০</div>
+      </div>
+    </div>
+
+    <script>
+      const ramadanData = [
+        { day: 1, date: "19 Feb", sehri: "05:15", iftar: "6:01" },
+        { day: 2, date: "20 Feb", sehri: "05:14", iftar: "6:02" },
+        { day: 3, date: "21 Feb", sehri: "05:14", iftar: "6:02" },
+        { day: 4, date: "22 Feb", sehri: "05:13", iftar: "6:03" },
+        { day: 5, date: "23 Feb", sehri: "05:12", iftar: "6:03" },
+        { day: 6, date: "24 Feb", sehri: "05:12", iftar: "6:04" },
+        { day: 7, date: "25 Feb", sehri: "05:11", iftar: "6:04" },
+        { day: 8, date: "26 Feb", sehri: "05:10", iftar: "6:05" },
+        { day: 9, date: "27 Feb", sehri: "05:09", iftar: "6:05" },
+        { day: 10, date: "28 Feb", sehri: "05:09", iftar: "6:06" },
+        { day: 11, date: "01 Mar", sehri: "05:08", iftar: "6:06" },
+        { day: 12, date: "02 Mar", sehri: "05:07", iftar: "6:07" },
+        { day: 13, date: "03 Mar", sehri: "05:06", iftar: "6:07" },
+        { day: 14, date: "04 Mar", sehri: "05:05", iftar: "6:07" },
+        { day: 15, date: "05 Mar", sehri: "05:05", iftar: "6:08" },
+        { day: 16, date: "06 Mar", sehri: "05:04", iftar: "6:08" },
+        { day: 17, date: "07 Mar", sehri: "05:03", iftar: "6:09" },
+        { day: 18, date: "08 Mar", sehri: "05:02", iftar: "6:09" },
+        { day: 19, date: "09 Mar", sehri: "05:01", iftar: "6:10" },
+        { day: 20, date: "10 Mar", sehri: "05:00", iftar: "6:10" },
+        { day: 21, date: "11 Mar", sehri: "04:59", iftar: "6:10" },
+        { day: 22, date: "12 Mar", sehri: "04:58", iftar: "6:11" },
+        { day: 23, date: "13 Mar", sehri: "04:57", iftar: "6:11" },
+        { day: 24, date: "14 Mar", sehri: "04:56", iftar: "6:12" },
+        { day: 25, date: "15 Mar", sehri: "04:55", iftar: "6:12" },
+        { day: 26, date: "16 Mar", sehri: "04:54", iftar: "6:12" },
+        { day: 27, date: "17 Mar", sehri: "04:53", iftar: "6:13" },
+        { day: 28, date: "18 Mar", sehri: "04:53", iftar: "6:13" },
+        { day: 29, date: "19 Mar", sehri: "04:52", iftar: "6:13" },
+        { day: 30, date: "20 Mar", sehri: "04:51", iftar: "6:14" },
+      ];
+
+      function createCard(data) {
+        return `<div class="day-card">
+          <div class="day-number">${data.day}</div>
+          <div class="date-info">
+            <div class="gregorian-date">${data.date}</div>
+            <div class="hijri-date">${data.day} রমজান</div>
+          </div>
+          <div class="sehri-time">🌙 ${data.sehri}</div>
+          <div class="iftar-time">🕌 ${data.iftar}</div>
+        </div>`;
+      }
+
+      function populateColumn(start, end, id) {
+        const container = document.getElementById(id);
+        for (let i = start; i < end; i++) {
+          container.innerHTML += createCard(ramadanData[i]);
+        }
+      }
+
+      populateColumn(0, 10, "rahmatHanafi");
+      populateColumn(10, 20, "magfiratHanafi");
+      populateColumn(20, 30, "najatHanafi");
+    </script>
+  </body>
+</html>
